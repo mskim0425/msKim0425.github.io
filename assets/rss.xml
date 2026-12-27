@@ -1,0 +1,35 @@
+---
+layout: none
+permalink: /rss.xml
+# RSS 2.0 feed. Naver Search Advisor accepts RSS 2.0 only; /feed.xml is Atom.
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | xml_escape }}</title>
+    <link>{{ "/" | absolute_url }}</link>
+    <description>{{ site.description | strip | xml_escape }}</description>
+    <language>{{ site.lang }}</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <atom:link href="{{ page.url | absolute_url }}" rel="self" type="application/rss+xml"/>
+{% assign root = "/" | absolute_url %}
+{% assign src_root = 'src="' | append: root %}
+{% assign href_root = 'href="' | append: root %}
+{% for post in site.posts limit: 30 %}
+  {% assign post_absolute_url = post.url | absolute_url %}
+  {% include no-linenos.html content=post.content %}
+  {% assign body = content | replace: 'src="/', src_root | replace: 'href="/', href_root | replace: ']]>', ']]]]><![CDATA[>' %}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ post_absolute_url }}</link>
+      <guid isPermaLink="true">{{ post_absolute_url }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <author>{{ post.author | default: site.social.name | xml_escape }}</author>
+    {% for category in post.categories %}
+      <category>{{ category | xml_escape }}</category>
+    {% endfor %}
+      <description><![CDATA[{{ body }}]]></description>
+    </item>
+{% endfor %}
+  </channel>
+</rss>
