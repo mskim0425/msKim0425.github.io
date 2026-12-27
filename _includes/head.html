@@ -48,6 +48,10 @@
 
   {{ seo_tags }}
 
+  {% if site.naver_site_verification %}
+    <meta name="naver-site-verification" content="{{ site.naver_site_verification }}">
+  {% endif %}
+
   {% include schema-markup.html %}
 
   <!-- Google AdSense -->

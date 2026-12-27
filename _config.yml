@@ -48,6 +48,7 @@ social:
     # - https://www.linkedin.com/in/username
 
 google_site_verification: jbF7fLQfFijq2Mi-8IkGRoUPQhLTlkTskBtbAoEmH4o               # fill in to your verification string
+naver_site_verification: 44df0716b1cc64dd234156d5dc38a2387494df11                   # 네이버 서치어드바이저 소유 확인(_includes/head.html)
 
 # ↑ --------------------------
 # The end of `jekyll-seo-tag` settings
